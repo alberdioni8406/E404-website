@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error404 // E404</title>
+  <meta name="description" content="Normality not found. Not a bug. A feature. Error404 (E404) – culture token on Bitcoin Cash." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="bg-logo"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-mark">E404</div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#contract">Contract</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="glitch-wrapper">
+        <h1 class="glitch" data-text="ERROR 404">ERROR 404</h1>
+      </div>
+      <p class="tagline">NORMALITY NOT FOUND.<br>NOT A BUG. A FEATURE.</p>
+      <div class="cta-row">
+        <a href="#tokenomics" class="btn primary">View Tokenomics</a>
+        <a href="https://tokenstork.com" target="_blank" rel="noopener" class="btn secondary">Explorer</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h2 class="section-title">// ABOUT</h2>
+      <div class="card">
+        <p>
+          Error404 (E404) is a culture token built around the idea that the most interesting things happen when systems break.
+          In a world obsessed with perfection and “normal,” E404 celebrates the glitch, the 404, and the unexpected error that turns into something better.
+        </p>
+        <p>
+          We’re not here for polished roadmaps or ordinary crypto.
+          We’re here for the weird, the broken, and the unfiltered side of the internet.
+        </p>
+        <p class="highlight-text">
+          Normality not found.<br>
+          Not a bug.<br>
+          A feature.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics" class="section">
+      <h2 class="section-title">// TOKENOMICS</h2>
+      <div class="stats-grid">
+        <div class="stat-card highlight">
+          <span class="stat-label">TOTAL SUPPLY</span>
+          <span class="stat-value">404,000,000</span>
+          <span class="stat-sub">E404</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">DECIMALS</span>
+          <span class="stat-value">6</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">NETWORK</span>
+          <span class="stat-value">BCH</span>
+          <span class="stat-sub">CashTokens</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">TYPE</span>
+          <span class="stat-value">FUNGIBLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contract / Token ID -->
+    <section id="contract" class="section">
+      <h2 class="section-title">// CONTRACT</h2>
+      <div class="card contract-card">
+        <div class="contract-row">
+          <span class="label">Token Category ID</span>
+          <code class="token-id" id="tokenId">PASTE_YOUR_CASHTOKEN_CATEGORY_ID_HERE</code>
+          <button class="copy-btn" onclick="copyTokenId()">COPY</button>
+        </div>
+        <p class="note">
+          Replace the placeholder above with your actual CashToken category ID (the genesis transaction ID) after minting.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Error404 // E404 — Built on Bitcoin Cash</p>
+      <p class="small">Not financial advice. DYOR. Embrace the glitch.</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyTokenId() {
+      const id = document.getElementById('tokenId').innerText;
+      navigator.clipboard.writeText(id).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = 'COPIED';
+        setTimeout(() => btn.innerText = 'COPY', 1500);
+      });
+    }
+  </script>
+</body>
+</html>
