@@ -1,119 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Error404 // E404</title>
-  <meta name="description" content="Normality not found. Not a bug. A feature. Error404 (E404) – culture token on Bitcoin Cash." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error404 // E404</title>
+<meta name="description" content="Normality not found. Not a bug. A feature. Error404 (E404) – culture token on Bitcoin Cash.">
+<meta property="og:title" content="Error404 // E404">
+<meta property="og:description" content="Normality not found. Not a bug. A feature. Culture token on Bitcoin Cash.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%230b0e0c'/><rect x='1' y='1' width='6' height='5' fill='%2333ff9a'/><rect x='2' y='7' width='4' height='1' fill='%23d8d2c0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e0c; --panel:#121812; --line:#1f3a2b;
+  --phos:#33ff9a; --bch:#0ac18e; --amber:#ffb000; --pink:#ff2e88;
+  --beige:#d8d2c0; --beige-d:#a49d88; --ink:#cfe9da;
+  --px:'Press Start 2P','Courier New',monospace;
+  --vt:'VT323','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--vt);font-size:22px;line-height:1.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+a{color:var(--phos)}
+:focus-visible{outline:3px dashed var(--amber);outline-offset:3px}
+svg{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--beige);color:#111;border-bottom:4px solid #111;
+  box-shadow:0 4px 0 var(--beige-d)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-family:var(--px);font-size:14px;color:#111;text-decoration:none;margin-right:auto}
+nav a:not(.logo){color:#111;text-decoration:none;border:2px solid #111;padding:2px 10px;background:#eee8d6;
+  box-shadow:3px 3px 0 #111}
+nav a:not(.logo):hover{background:var(--phos)}
+nav a:not(.logo):active{box-shadow:none;transform:translate(3px,3px)}
+
+/* window chrome */
+.win{background:var(--panel);border:3px solid var(--beige);box-shadow:6px 6px 0 #000;margin:0 0 28px}
+.win>.bar{background:var(--beige);color:#111;font-family:var(--px);font-size:11px;padding:7px 10px;
+  display:flex;justify-content:space-between;align-items:center}
+.win>.bar i{font-style:normal;border:2px solid #111;padding:0 6px;background:#eee8d6}
+.win>.body{padding:22px}
+
+/* hero */
+.hero{padding:56px 0 36px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+h1{font-family:var(--px);font-size:clamp(34px,7vw,68px);line-height:1.1;color:var(--phos);
+  text-shadow:3px 3px 0 #000;animation:glitch 6s steps(1) infinite}
+@keyframes glitch{0%,92%,100%{text-shadow:3px 3px 0 #000}93%{text-shadow:-4px 0 var(--pink),4px 0 #00e5ff;transform:translateX(2px)}
+  95%{text-shadow:4px 0 var(--pink),-4px 0 #00e5ff;transform:translateX(-3px)}97%{transform:none}}
+.tag{font-size:28px;margin:18px 0 26px;color:var(--amber)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font-family:var(--px);font-size:12px;text-decoration:none;color:#111;background:var(--beige);
+  border:3px solid #111;padding:14px 16px;box-shadow:5px 5px 0 #000;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.btn:hover{background:var(--phos)}
+.btn:active{box-shadow:none;transform:translate(5px,5px)}
+.btn.swap{background:var(--phos);border-color:#000}
+.btn.swap:hover{background:var(--amber)}
+.term{font-size:20px;color:var(--phos);min-height:112px;margin-top:26px;white-space:pre-wrap}
+.cursor{display:inline-block;width:10px;height:18px;background:var(--phos);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pc{width:100%;max-width:420px;margin:0 auto}
+
+/* sections */
+section{padding:34px 0}
+h2{font-family:var(--px);font-size:clamp(16px,3vw,22px);color:var(--amber);margin-bottom:22px}
+h2::before{content:"C:\\> ";color:var(--phos)}
+p{max-width:68ch;margin-bottom:14px}
+.big{font-size:28px;color:var(--phos)}
+.icons{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.icons figure{text-align:center;font-size:18px;color:var(--beige-d)}
+.icons svg{width:56px;height:56px;margin:0 auto 6px}
+
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{background:#0e140f;border:3px solid var(--beige);padding:12px;text-align:center;box-shadow:5px 5px 0 #000}
+.card svg{width:100%;max-width:120px;margin:0 auto 10px;background:var(--c,#1a2a20);border:2px solid #000}
+.card b{display:block;font-family:var(--px);font-size:10px;color:var(--phos);margin-bottom:6px;font-weight:400}
+.card span{font-size:18px;color:var(--beige-d)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--phos)}
+
+/* spec table */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.spec div{border:3px solid var(--beige);background:#0e140f;padding:14px;box-shadow:5px 5px 0 #000}
+.spec dt{color:var(--beige-d);font-size:18px}
+.spec dd{font-family:var(--px);font-size:14px;color:var(--phos);margin-top:8px;line-height:1.5;word-break:break-word}
+
+/* contract */
+.armor{font-size:20px;color:var(--phos);background:#050805;border:2px solid var(--line);padding:16px;overflow-x:auto}
+.armor .dim{color:var(--beige-d)}
+.armor .off{color:var(--amber)}
+#cid{word-break:break-all}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+#copied{color:var(--amber);align-self:center;min-height:1em}
+footer{padding:36px 0 60px;color:var(--beige-d);text-align:center;border-top:3px solid var(--beige);margin-top:30px}
+footer .px{font-family:var(--px);font-size:11px;color:var(--phos);margin-bottom:12px;line-height:1.6}
+
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}.pc{order:-1;max-width:300px}body{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <!-- Background layers -->
-  <div class="bg-logo"></div>
-  <div class="scanlines"></div>
-  <div class="vignette"></div>
 
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="logo-mark">E404</div>
-      <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#tokenomics">Tokenomics</a>
-        <a href="#contract">Contract</a>
-      </nav>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="glitch-wrapper">
-        <h1 class="glitch" data-text="ERROR 404">ERROR 404</h1>
-      </div>
-      <p class="tagline">NORMALITY NOT FOUND.<br>NOT A BUG. A FEATURE.</p>
-      <div class="cta-row">
-        <a href="#tokenomics" class="btn primary">View Tokenomics</a>
-        <a href="https://tokenstork.com" target="_blank" rel="noopener" class="btn secondary">Explorer</a>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <h2 class="section-title">// ABOUT</h2>
-      <div class="card">
-        <p>
-          Error404 (E404) is a culture token built around the idea that the most interesting things happen when systems break.
-          In a world obsessed with perfection and “normal,” E404 celebrates the glitch, the 404, and the unexpected error that turns into something better.
-        </p>
-        <p>
-          We’re not here for polished roadmaps or ordinary crypto.
-          We’re here for the weird, the broken, and the unfiltered side of the internet.
-        </p>
-        <p class="highlight-text">
-          Normality not found.<br>
-          Not a bug.<br>
-          A feature.
-        </p>
-      </div>
-    </section>
-
-    <!-- Tokenomics -->
-    <section id="tokenomics" class="section">
-      <h2 class="section-title">// TOKENOMICS</h2>
-      <div class="stats-grid">
-        <div class="stat-card highlight">
-          <span class="stat-label">TOTAL SUPPLY</span>
-          <span class="stat-value">404,000,000</span>
-          <span class="stat-sub">E404</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">DECIMALS</span>
-          <span class="stat-value">6</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">NETWORK</span>
-          <span class="stat-value">BCH</span>
-          <span class="stat-sub">CashTokens</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">TYPE</span>
-          <span class="stat-value">FUNGIBLE</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contract / Token ID -->
-    <section id="contract" class="section">
-      <h2 class="section-title">// CONTRACT</h2>
-      <div class="card contract-card">
-        <div class="contract-row">
-          <span class="label">Token Category ID</span>
-          <code class="token-id" id="tokenId">22eb981750949ebb0053270f5de8d5900dc0e49c68dc4d86e26fff9acf3b863b</code>
-          <button class="copy-btn" onclick="copyTokenId()">COPY</button>
-        </div>
-        <p class="note">
-        
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p>Error404 // E404 — Built on Bitcoin Cash</p>
-      <p class="small">Not financial advice. DYOR. Embrace the glitch.</p>
-    </footer>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">E404</a>
+    <a href="#about">About</a>
+    <a href="#crew">Crew</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#contract">Contract</a>
   </div>
+</nav>
 
-  <script>
-    function copyTokenId() {
-      const id = document.getElementById('tokenId').innerText;
-      navigator.clipboard.writeText(id).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        btn.innerText = 'COPIED';
-        setTimeout(() => btn.innerText = 'COPY', 1500);
-      });
-    }
-  </script>
+<header class="hero wrap" id="top">
+  <div class="grid">
+    <div>
+      <h1>ERROR 404</h1>
+      <p class="tag">NORMALITY NOT FOUND.<br>NOT A BUG. A FEATURE.</p>
+      <div class="btns">
+        <a class="btn swap" href="https://app.cauldron.quest/swap/22eb981750949ebb0053270f5de8d5900dc0e49c68dc4d86e26fff9acf3b863b" target="_blank" rel="noopener noreferrer">SWAP ON CAULDRON</a>
+        <a class="btn" href="#tokenomics">View Tokenomics</a>
+        <a class="btn" href="https://tokenstork.com" target="_blank" rel="noopener noreferrer">Explorer</a>
+      </div>
+      <div class="term" id="term" aria-hidden="true"></div>
+    </div>
+    <div class="pc" id="hero-pc" role="img" aria-label="Pixel art beige 90s computer showing the number 404"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+  <div class="win">
+    <div class="bar"><span>ABOUT.TXT</span><i>X</i></div>
+    <div class="body">
+      <p>Error404 (E404) is a culture token built around the idea that the most interesting things happen when systems break. In a world obsessed with perfection and “normal,” E404 celebrates the glitch, the 404, and the unexpected error that turns into something better.</p>
+      <p>We’re not here for polished roadmaps or ordinary crypto. We’re here for the weird, the broken, and the unfiltered side of the internet.</p>
+      <p class="big">Normality not found.<br>Not a bug.<br>A feature.</p>
+      <div class="icons" id="icons" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="crew">
+  <h2>THE ORIGINAL GANGSTERS</h2>
+  <div class="crew" id="crewgrid"></div>
+</section>
+
+<section id="tokenomics">
+  <h2>TOKENOMICS</h2>
+  <dl class="spec">
+    <div><dt>Total supply</dt><dd>404,000,000 E404</dd></div>
+    <div><dt>Decimals</dt><dd>6</dd></div>
+    <div><dt>Network</dt><dd>BCH CashTokens</dd></div>
+    <div><dt>Type</dt><dd>Fungible</dd></div>
+  </dl>
+</section>
+
+<section id="contract">
+  <h2>CONTRACT</h2>
+  <div class="win">
+    <div class="bar"><span>CATEGORY_ID.ASC</span><i>X</i></div>
+    <div class="body">
+      <p>Token Category ID</p>
+      <pre class="armor" id="armor" aria-label="Token category ID in cypherpunk hex dump format"></pre>
+      <p style="margin-top:16px" class="dim">Plain ID: <code id="cid">22eb981750949ebb0053270f5de8d5900dc0e49c68dc4d86e26fff9acf3b863b</code></p>
+      <div class="row">
+        <button class="btn" id="copy" type="button">COPY</button>
+        <a class="btn swap" href="https://app.cauldron.quest/swap/22eb981750949ebb0053270f5de8d5900dc0e49c68dc4d86e26fff9acf3b863b" target="_blank" rel="noopener noreferrer">SWAP ON CAULDRON</a>
+        <span id="copied" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="px" style="margin-inline:auto">Error404 // E404 — Built on Bitcoin Cash</p>
+    <p style="margin-inline:auto">Not financial advice. DYOR. Embrace the glitch.</p>
+    <p style="margin-inline:auto;font-size:18px">Don’t trust. Verify. Code is law.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ID='22eb981750949ebb0053270f5de8d5900dc0e49c68dc4d86e26fff9acf3b863b';
+  var NS='http://www.w3.org/2000/svg';
+
+  /* grid -> SVG pixel art */
+  function px(rows,pal,size){
+    var h=rows.length,w=rows[0].length,s='<svg xmlns="'+NS+'" viewBox="0 0 '+w+' '+h+'">';
+    for(var y=0;y<h;y++)for(var x=0;x<w;x++){var c=pal[rows[y][x]];if(c)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>';}
+    return s+'</svg>';
+  }
+
+  /* 90s computer: CRT + beige tower */
+  var pc=[
+  "................................",
+  "..BBBBBBBBBBBBBBBBBB..TTTTTTTT..",
+  "..BLLLLLLLLLLLLLLLLB..TLLLLLLT..",
+  "..BLKKKKKKKKKKKKKKLB..TLLLLLLT..",
+  "..BLKGGGGGGGGGGGGKLB..TLDDDDLT..",
+  "..BLKGGGgGGGGgGGGKLB..TLDDDDLT..",
+  "..BLKGGGGGGGGGGGGKLB..TLLLLLLT..",
+  "..BLKGGgGGGGGGgGGKLB..TLFFFFLT..",
+  "..BLKGGGGGGGGGGGGKLB..TLLLLLLT..",
+  "..BLKGGGGGGGGGGGGKLB..TLLLLLLT..",
+  "..BLKGGGGGGGGGGGGKLB..TLLLLLLT..",
+  "..BLKKKKKKKKKKKKKKLB..TLLLLLLT..",
+  "..BLLLLLLLLLLLRLLLLB..TLLLLLLT..",
+  "..BBBBBBBBBBBBBBBBBB..TLLLLLLT..",
+  "......BLLLLLLLLB......TLLLLLLT..",
+  "....BBBBBBBBBBBBBB....TLLOLLLT..",
+  "....BLLLLLLLLLLLLB....TTTTTTTT..",
+  "....BBBBBBBBBBBBBB..............",
+  "..KKKKKKKKKKKKKKKKKK............",
+  "..KLLLLLLLLLLLLLLLLK............",
+  "..KKKKKKKKKKKKKKKKKK............"];
+  var pcpal={B:'#6f6a58',L:'#d8d2c0',K:'#1a1a1a',G:'#0a2a1a',g:'#33ff9a',T:'#6f6a58',D:'#1a1a1a',F:'#8a8470',R:'#33ff9a',O:'#ffb000'};
+  /* paint "404" on the screen */
+  var scr=pc.map(function(r){return r.split('')});
+  var four=["X.X.XXX.X.X","X.X.X.X.X.X","XXX.X.X.XXX","..X.X.X...X","..X.XXX...X"];
+  // simple 3x5 digits placed in screen area (cols 6..15, rows 5..9)
+  var d4=["X.X","X.X","XXX","..X","..X"],d0=["XXX","X.X","X.X","X.X","XXX"];
+  function put(d,cx){for(var y=0;y<5;y++)for(var x=0;x<3;x++)if(d[y][x]=='X')scr[4+y][cx+x]='g';}
+  put(d4,6);put(d0,10);put(d4,14);
+  scr=scr.map(function(r){return r.join('')});
+  // screen is 14 wide (5..16); digits use 6..16, fits
+  document.getElementById('hero-pc').innerHTML=px(scr,pcpal);
+
+  /* icons */
+  var ico={
+   lock:["..XXXX..",".X....X.",".X....X.","XXXXXXXX","XX.XX.XX","XX.XX.XX","XXX..XXX","XXXXXXXX"],
+   key:["..XXX...",".X...X..",".X...X..","..XXX...","...X....","...XX...","...X....","...XX..."],
+   floppy:["XXXXXXX.","XLLLLLXX","XLLLLLXX","XXXXXXXX","XXXXXXXX","XX...XXX","XX...XXX","XXXXXXXX"],
+   skull:["..XXXX..",".XXXXXX.","XXXXXXXX","X..XX..X","XXXXXXXX",".XX..XX.","..XXXX..","..X..X.."],
+   at:[".XXXXXX.","X......X","X.XXXX.X","X.X..X.X","X.X.XX.X","X.X....X","X..XXXX.",".XXXXXX."]};
+  var il=[['lock','Encrypt'],['key','Own keys'],['floppy','Sneakernet'],['skull','Anon'],['at','Mailing list']];
+  var cols={lock:'#33ff9a',key:'#ffb000',floppy:'#d8d2c0',skull:'#ff2e88',at:'#0ac18e'};
+  document.getElementById('icons').innerHTML=il.map(function(i){
+    var g=ico[i[0]].map(function(r){return r.replace(/L/g,'.')});
+    return '<figure>'+px(g,{X:cols[i[0]]})+i[1]+'</figure>';}).join('');
+
+  /* punk crew: layered 12x10 template */
+  var base=[
+  "...HHHHHH...",
+  "..HHHHHHHH..",
+  "..HSSSSSSH..",
+  "..SGGSSGGS..",
+  "..SSSSSSSS..",
+  "..SSSMMSSS..",
+  "...DDDDDD...",
+  ".CCCCSSCCCC.",
+  "CCCCCCCCCCCC",
+  "CCCCCCCCCCCC"];
+  var mohawk=["....HHHH....","....HHHH....","..SSSSSSSS..".replace(/S/g,'S')];
+  function punk(p){
+    var r=base.slice();
+    if(p.mo){r[0]="....HHHH....";r[1]="....HHHH....";r[2]="..SSSSSSSS..";}
+    if(p.cap){r[1]="..HHHHHHHH..";r[2]="HHHHHHHHHHHH";}
+    if(p.mask){r[4]="..WWWWWWWW..";r[5]="..WWWWWWWW..";r[6]="...WWWWWW...";}
+    return px(r,{H:p.h,S:p.s,G:p.g,M:p.m||'#7a2a2a',D:p.d||p.s,C:p.c,W:'#f2f2f2'});
+  }
+  var crew=[
+   {n:'THE MINER',t:'Hashes until it breaks.',bg:'#1b2a20',h:'#ffb000',s:'#e0b48a',g:'#111',c:'#0ac18e',cap:1},
+   {n:'NODE RUNNER',t:'Keeps the chain honest.',bg:'#14212b',h:'#222',s:'#c68a5e',g:'#00e5ff',c:'#33ff9a',d:'#222'},
+   {n:'THE DEV',t:'Ships at 3am.',bg:'#25172b',h:'#ff2e88',s:'#f1c9a0',g:'#111',c:'#333',mo:1},
+   {n:'THE MERCHANT',t:'Accepts cash. Peer to peer.',bg:'#2b2314',h:'#4a2c14',s:'#8d5a3b',g:'#ffb000',c:'#d8d2c0',d:'#4a2c14'},
+   {n:'THE ANON',t:'No face. No name.',bg:'#101010',h:'#111',s:'#d8d2c0',g:'#111',c:'#111',mask:1},
+   {n:'GLITCH WHALE',t:'Buys the dip. Meets the 404.',bg:'#2b1420',h:'#33ff9a',s:'#a0714f',g:'#ff2e88',c:'#6f6a58',mo:1}
+  ];
+  document.getElementById('crewgrid').innerHTML=crew.map(function(p){
+    return '<div class="card" style="--c:'+p.bg+'">'+punk(p).replace('<svg','<svg role="img" aria-label="'+p.n+' pixel punk"')+'<b>'+p.n+'</b><span>'+p.t+'</span></div>';}).join('');
+
+  /* cypherpunk hex-dump of the token ID */
+  var out='<span class="dim">-----BEGIN E404 CATEGORY ID-----</span>\n';
+  for(var i=0;i<64;i+=16){
+    var seg=ID.slice(i,i+16).match(/.{2}/g).join(' ');
+    out+='<span class="off">'+('0x'+('00'+i.toString(16)).slice(-2))+'</span>  '+seg+'\n';
+  }
+  out+='<span class="dim">-----END E404 CATEGORY ID-----</span>';
+  document.getElementById('armor').innerHTML=out;
+
+  /* copy */
+  var btn=document.getElementById('copy'),msg=document.getElementById('copied');
+  btn.addEventListener('click',function(){
+    function ok(){msg.textContent='> ID COPIED TO CLIPBOARD';setTimeout(function(){msg.textContent=''},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ID).then(ok,fallback)}else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=ID;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='> COPY FAILED. SELECT THE ID MANUALLY.'}document.body.removeChild(t)}
+  });
+
+  /* boot sequence, once */
+  var lines=['> booting E404.SYS ...','> normality.exe ........ NOT FOUND','> glitch.dll ........... LOADED','> network: Bitcoin Cash [CashTokens]','> trust: none. verify: yes.'];
+  var el=document.getElementById('term'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=lines.join('\n')}
+  else{var li=0,ci=0,txt='';(function tick(){
+    if(li>=lines.length){el.innerHTML=txt+'<span class="cursor"></span>';return}
+    txt+=lines[li][ci++];
+    if(ci>=lines[li].length){txt+='\n';li++;ci=0}
+    el.innerHTML=txt+'<span class="cursor"></span>';setTimeout(tick,18);})();}
+})();
+</script>
 </body>
 </html>
