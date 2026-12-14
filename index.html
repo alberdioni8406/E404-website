@@ -7,7 +7,10 @@
 <meta name="description" content="Normality not found. Not a bug. A feature. Error404 (E404) – culture token on Bitcoin Cash.">
 <meta property="og:title" content="Error404 // E404">
 <meta property="og:description" content="Normality not found. Not a bug. A feature. Culture token on Bitcoin Cash.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%230b0e0c'/><rect x='1' y='1' width='6' height='5' fill='%2333ff9a'/><rect x='2' y='7' width='4' height='1' fill='%23d8d2c0'/></svg>">
+<meta property="og:image" content="https://e404.vercel.app/e404-logo-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/e404-logo.svg">
+<link rel="apple-touch-icon" href="/e404-logo-512.png"><rect width='8' height='8' fill='%230b0e0c'/><rect x='1' y='1' width='6' height='5' fill='%2333ff9a'/><rect x='2' y='7' width='4' height='1' fill='%23d8d2c0'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -35,7 +38,9 @@ svg{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 nav{position:sticky;top:0;z-index:20;background:var(--beige);color:#111;border-bottom:4px solid #111;
   box-shadow:0 4px 0 var(--beige-d)}
 nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{font-family:var(--px);font-size:14px;color:#111;text-decoration:none;margin-right:auto}
+.logo{font-family:var(--px);font-size:14px;color:#111;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:32px;height:32px;image-rendering:pixelated}
+.hero-logo{width:104px;height:104px;image-rendering:pixelated;margin-bottom:20px;filter:drop-shadow(4px 4px 0 #000)}
 nav a:not(.logo){color:#111;text-decoration:none;border:2px solid #111;padding:2px 10px;background:#eee8d6;
   box-shadow:3px 3px 0 #111}
 nav a:not(.logo):hover{background:var(--phos)}
@@ -110,7 +115,7 @@ footer .px{font-family:var(--px);font-size:11px;color:var(--phos);margin-bottom:
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">E404</a>
+    <a class="logo" href="#top"><img src="/e404-logo.svg" alt="" width="32" height="32">E404</a>
     <a href="#about">About</a>
     <a href="#crew">Crew</a>
     <a href="#tokenomics">Tokenomics</a>
@@ -121,6 +126,7 @@ footer .px{font-family:var(--px);font-size:11px;color:var(--phos);margin-bottom:
 <header class="hero wrap" id="top">
   <div class="grid">
     <div>
+      <img class="hero-logo" src="/e404-logo.svg" alt="E404 token logo" width="104" height="104">
       <h1>ERROR 404</h1>
       <p class="tag">NORMALITY NOT FOUND.<br>NOT A BUG. A FEATURE.</p>
       <div class="btns">
